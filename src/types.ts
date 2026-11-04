@@ -81,6 +81,8 @@ export interface PersonalSample {
   trickId: string;
   /** Features já normalizadas para base Regular / riding regular */
   features: FeatureVector;
+  /** false se a amostra foi gravada sem telemóvel (body_z não foi medido) */
+  bodyAvailable?: boolean;
   createdAt?: string;
 }
 

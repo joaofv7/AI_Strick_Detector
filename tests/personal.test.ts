@@ -43,3 +43,39 @@ describe('aprendizagem por skater', () => {
     expect(pAfter).toBeGreaterThanOrEqual(pBefore);
   });
 });
+
+describe('aprendizagem por skater: casos limite', () => {
+  it('amostras confirmadas com o id de uma variante (fakie_ollie) adaptam a manobra base', () => {
+    const ollie = ref.byId.get('ollie')!;
+    const samples = Array.from({ length: 20 }, () =>
+      confirmedSample(feat({ x: 0, y_peak: ollie.y_peak_pitch + 20 }), 'fakie_ollie', 'regular', 'regular')
+    );
+    const model = buildPersonalModel(samples, ref);
+    expect(model.has('ollie')).toBe(true);
+    expect(effectiveTarget(ollie, model).target.y_peak).toBeGreaterThan(ollie.y_peak_pitch + 5);
+  });
+
+  it('amostras gravadas sem telemóvel não mexem no body_z', () => {
+    const fs180 = ref.byId.get('frontside_180')!;
+    const samples = Array.from({ length: 20 }, (_, i) =>
+      confirmedSample(
+        feat({ x: 0, z: fs180.board_angles.z + (i % 3), y_peak: fs180.y_peak_pitch, body_z: 0, bodyAvailable: false }),
+        'frontside_180',
+        'regular',
+        'regular'
+      )
+    );
+    expect(samples[0].bodyAvailable).toBe(false);
+    const model = buildPersonalModel(samples, ref);
+    const adapted = effectiveTarget(fs180, model);
+    expect(adapted.target.body_z).toBe(fs180.phone_body_z);
+    expect(adapted.tol.body_z).toBe(fs180.tolerance.body_z);
+    // os outros eixos continuam a adaptar
+    expect(adapted.tol.z).toBeLessThan(fs180.tolerance.z);
+
+    // um FS 180 com telemóvel continua a ser reconhecido depois dessas amostras
+    const sim = simulateTrick(fs180, createSession(21, 'regular'));
+    const res = classifyWindow(sim.board, sim.phone, { stance: 'regular', personalSamples: samples });
+    expect(res.predictions[0]?.baseTrickId).toBe('frontside_180');
+  });
+});

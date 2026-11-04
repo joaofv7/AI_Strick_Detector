@@ -30,13 +30,21 @@ export function classifyWindow(
     warnings,
     replay: []
   });
-  if (board.length < 50) return empty('not_enough_samples');
+  // amostras com NaN/Infinity (falhas de BLE, de bridge…) contaminariam médias e
+  // integrais até ao fim da janela; descartá-las só deixa um intervalo maior
+  const warnings: string[] = [];
+  const nBoard = board.length;
+  const nPhone = phone?.length ?? 0;
+  board = board.filter(isFiniteSample);
+  phone = phone ? phone.filter(isFiniteSample) : null;
+  if (board.length < nBoard || (phone?.length ?? 0) < nPhone) warnings.push('invalid_samples_dropped');
+
+  if (board.length < 50) return empty('not_enough_samples', warnings);
 
   const comp = compensateLeverArm(board, opts.mountOffset);
   const seg = segment(comp);
-  if ('error' in seg) return empty(seg.error);
+  if ('error' in seg) return empty(seg.error, warnings);
 
-  const warnings: string[] = [];
   const airSlice = comp.slice(seg.popIdx, seg.landIdx + 1);
   if (saturationRatio(airSlice, opts.gyroRangeDps) > 0.01) warnings.push('gyro_saturated');
   if (!phone || phone.length === 0) warnings.push('no_phone_data');
@@ -74,6 +82,14 @@ export function classifyWindow(
       contact: seg.contact ? [comp[seg.contact.startIdx].t, comp[seg.contact.endIdx].t] : undefined
     }
   };
+}
+
+function isFiniteSample(s: ImuSample): boolean {
+  return (
+    Number.isFinite(s.t) &&
+    s.gyro.every(Number.isFinite) &&
+    s.accel.every(Number.isFinite)
+  );
 }
 
 export * from './types';

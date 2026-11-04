@@ -65,13 +65,14 @@ function distanceOne(
   let d2 = 0;
   for (const k of keys) {
     const diff = features[k] - expected[k];
-    if (Math.abs(diff) > CLASSIFIER.gateFactor * tol[k]) return null;
+    // !(… <= …) também rejeita NaN, que passaria num teste com ">"
+    if (!(Math.abs(diff) <= CLASSIFIER.gateFactor * tol[k])) return null;
     d2 += (diff / (tol[k] * CLASSIFIER.sigmaFraction)) ** 2;
   }
   if (features.mode === 'total_rotation') {
     const rewindTarget = base.special_pattern?.x_rewind ?? 0;
     const diff = features.x_rewind - rewindTarget;
-    if (Math.abs(diff) > CLASSIFIER.gateFactor * CLASSIFIER.rewindTol) return null;
+    if (!(Math.abs(diff) <= CLASSIFIER.gateFactor * CLASSIFIER.rewindTol)) return null;
     d2 += (diff / (CLASSIFIER.rewindTol * CLASSIFIER.sigmaFraction)) ** 2;
   }
   return d2;
@@ -89,7 +90,7 @@ export function classifyFeatures(
   reference: Reference,
   topN = 5
 ): { predictions: Prediction[]; unknownProbability: number } {
-  const model = profile.personalSamples?.length ? buildPersonalModel(profile.personalSamples) : null;
+  const model = profile.personalSamples?.length ? buildPersonalModel(profile.personalSamples, reference) : null;
   const bases = reference.bases[features.mode];
   const scored: Scored[] = [];
 
