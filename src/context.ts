@@ -92,11 +92,14 @@ export function relativeHeading(
 
 /**
  * Calibração: gravar alguns segundos a andar normalmente (stance natural, nose à frente).
- * Devolve a direção do nose no referencial do telemóvel, a guardar no perfil.
+ * Devolve a direção do nose no referencial do telemóvel, a guardar no perfil, ou
+ * null se os dados não chegarem (listas vazias, sem sobreposição no tempo, má qualidade).
  */
 export function calibratePhoneMount(board: ImuSample[], phone: ImuSample[]): Vec3 | null {
+  if (board.length === 0 || phone.length === 0) return null;
   const t0 = Math.max(board[0].t, phone[0].t);
   const t1 = Math.min(board[board.length - 1].t, phone[phone.length - 1].t);
+  if (!(t1 > t0)) return null;
   const r = relativeHeading(board, phone, t0, t1);
   return r && r.quality > 0.3 ? r.nose : null;
 }

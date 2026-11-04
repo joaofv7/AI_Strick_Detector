@@ -58,6 +58,7 @@ export function classifyWindow(
   const track = trackOrientation(comp, initStart, acc);
 
   const features = extractFeatures(comp, phone, track, seg);
+  if (phone && phone.length > 0 && !features.bodyAvailable) warnings.push('phone_data_gap');
   const context = buildContext(comp, phone, seg.popT, profile);
   if (context.tailFirst > 0.2 && context.tailFirst < 0.8) warnings.push('travel_direction_uncertain');
 

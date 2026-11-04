@@ -18,6 +18,20 @@ export function phoneUp(phone: ImuSample[], t0: number, t1: number): Vec3 | null
   return n >= 5 ? normalize(sum) : null;
 }
 
+/**
+ * true se o telemóvel tem dados em todo o intervalo [t0, t1], sem buracos maiores
+ * do que maxGap. Sem isto, um stream que corta no pop dava body_z ≈ 0 "medido".
+ */
+export function phoneCovers(phone: ImuSample[], t0: number, t1: number, maxGap: number): boolean {
+  if (phone.length === 0 || phone[0].t > t0 || phone[phone.length - 1].t < t1) return false;
+  for (let i = 1; i < phone.length; i++) {
+    if (phone[i].t < t0) continue;
+    if (phone[i].t - phone[i - 1].t > maxGap) return false;
+    if (phone[i - 1].t > t1) break;
+  }
+  return true;
+}
+
 export interface YawSeries {
   t: number[];
   yaw: number[];

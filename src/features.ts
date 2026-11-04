@@ -1,7 +1,7 @@
 import type { ImuSample, TrickFeatures } from './types';
 import type { OrientationTrack } from './orientation';
 import type { Segmentation } from './segmentation';
-import { bodyYawSeries, phoneUp, yawAt } from './phone';
+import { bodyYawSeries, phoneCovers, phoneUp, yawAt } from './phone';
 import { indexAt, mean } from './signal';
 import { norm } from './math/quaternion';
 
@@ -10,6 +10,10 @@ const PRE_POP = 0.05;
 const POST_LAND = 0.03;
 const BODY_PRE = 0.15;
 const BODY_POST = 0.3;
+/** Início dos dados do telemóvel usados para achar a vertical (s antes do pop) */
+const PHONE_UP_PRE = 1.5;
+/** Maior buraco aceite entre amostras do telemóvel (s) */
+const PHONE_MAX_GAP = 0.1;
 
 function signedExtreme(values: number[]): number {
   let best = 0;
@@ -32,8 +36,11 @@ export function extractFeatures(
   let body_z = 0;
   let bodyAvailable = false;
   let bodySeries: ReturnType<typeof bodyYawSeries> | null = null;
-  if (phone && phone.length > 10) {
-    const up = phoneUp(phone, seg.popT - 1.5, seg.popT - 0.2);
+  // o body_z precisa do telemóvel até ao fim do grind ou um pouco depois da aterragem
+  const bodyEnd =
+    seg.mode === 'sustained_angle' && seg.contact ? board[seg.contact.endIdx].t : seg.landT + BODY_POST;
+  if (phone && phone.length > 10 && phoneCovers(phone, seg.popT - PHONE_UP_PRE, bodyEnd, PHONE_MAX_GAP)) {
+    const up = phoneUp(phone, seg.popT - PHONE_UP_PRE, seg.popT - 0.2);
     if (up) {
       bodySeries = bodyYawSeries(phone, up);
       bodyAvailable = true;
