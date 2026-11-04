@@ -1,0 +1,22 @@
+{
+  "name": "strick-classifier",
+  "version": "0.1.0",
+  "description": "Motor de deteção e classificação de manobras de skate do S-trick (ESP32 + MPU-6050 + telemóvel)",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "sim": "tsx sim/cli.ts",
+    "confusion": "tsx sim/confusion.ts"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
