@@ -15,6 +15,10 @@ Cross-session context lives outside the repo in `../Projeto Strick Memória/`.
 - When you learn something useful for future sessions (architecture, conventions, a solved problem), create or update a short note about it in the vault, on a single subject, and add a line to `indice.md`.
 - Keep notes short and don't repeat information that is already in the code.
 
+## Git
+
+Commits and pull requests are authored by the user only. Never add any attribution to Claude: no `Co-Authored-By`, no `Claude-Session`, no "Generated with Claude Code", no line mentioning Claude, in commit messages or PR descriptions.
+
 ## Commands
 
 On Windows, Node was installed via winget; a shell opened before that may need PATH refreshed (`$env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")` in PowerShell, or prefix `/c/Program Files/nodejs` in Git Bash).
