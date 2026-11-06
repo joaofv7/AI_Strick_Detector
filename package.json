@@ -1,7 +1,7 @@
 {
   "name": "strick-classifier",
   "version": "0.1.0",
-  "description": "Motor de deteção e classificação de manobras de skate do S-trick (ESP32 + MPU-6050 + telemóvel)",
+  "description": "Motor de deteção e classificação de manobras de skate do Strick (ESP32 + MPU-6050 + telemóvel)",
   "type": "module",
   "main": "src/index.ts",
   "scripts": {
