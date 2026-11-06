@@ -1,5 +1,5 @@
 /**
- * Simulador de telemetria do S-trick. Gera o que o ESP32 (prancha) e o telemóvel
+ * Simulador de telemetria do Strick. Gera o que o ESP32 (prancha) e o telemóvel
  * (bolso) leriam numa manobra: giroscópio em °/s e acelerómetro em g, com ruído,
  * bias, saturação do sensor, vibração nos grinds e variação de estilo do skater.
  *

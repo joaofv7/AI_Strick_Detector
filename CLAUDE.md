@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-S-trick skateboard trick classifier: an engine that turns IMU telemetry (ESP32 + MPU-6050 under the board, plus the phone in the rider's pocket) into ranked trick predictions and a 3D replay series. There is no real recorded data yet, so a physics simulator (`sim/`) generates synthetic telemetry to test the engine. The user writes in European Portuguese; code comments, README and CLI output are in Portuguese.
+Strick skateboard trick classifier: an engine that turns IMU telemetry (ESP32 + MPU-6050 under the board, plus the phone in the rider's pocket) into ranked trick predictions and a 3D replay series. There is no real recorded data yet, so a physics simulator (`sim/`) generates synthetic telemetry to test the engine. The user writes in European Portuguese; code comments, README and CLI output are in Portuguese.
 
 ## Project memory (Obsidian vault)
 

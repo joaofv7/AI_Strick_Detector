@@ -1,6 +1,6 @@
-# S-trick Classifier
+# Strick Classifier
 
-Motor de deteção e classificação de manobras de skate do **S-trick**, mais um simulador para o testar enquanto ainda não há gravações reais.
+Motor de deteção e classificação de manobras de skate do **Strick**, mais um simulador para o testar enquanto ainda não há gravações reais.
 
 - **Motor** (`src/`): recebe as leituras do ESP32 + MPU-6050 (prancha) e do telemóvel (bolso), deteta o pop, a aterragem e os grinds, calcula as rotações em X, Y e Z e devolve as manobras mais prováveis com percentagem, mais a série para o replay 3D.
 - **Simulador** (`sim/`): gera leituras sintéticas realistas das 54 manobras do catálogo, com ruído, bias, saturação do sensor, vibração nos grinds, estilo variável e o telemóvel numa orientação aleatória no bolso.
