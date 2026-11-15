@@ -8,7 +8,8 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "sim": "tsx sim/cli.ts",
-    "confusion": "tsx sim/confusion.ts"
+    "confusion": "tsx sim/confusion.ts",
+    "analisar": "tsx sim/analisar.ts"
   },
   "dependencies": {
     "zod": "^3.23.8"
